@@ -1,0 +1,11 @@
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+gymnasium>=1.0
+stable-baselines3>=2.3
+torch>=2.2
+fmpy>=0.3
+eclipse-sumo>=1.28
+# optional, toy FMU test only
+pythonfmu>=0.6
