@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  차량 경로 파일 (Vehicle Route File)
+
+  SUMO에서 차량을 시뮬레이션하려면 두 가지가 필요합니다:
+  To simulate vehicles in SUMO, you need two things:
+    1. 경로 (route): 차량이 지나갈 도로(엣지) 목록
+       A list of edges the vehicle will traverse
+    2. 차량 (vehicle): 경로를 따라 이동하는 실제 차량 객체
+       The actual vehicle object that follows the route
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!--
+      차량 유형 정의 (Vehicle type definition)
+      - accel: 가속도 m/s² (acceleration)
+      - decel: 감속도 m/s² (deceleration)
+      - length: 차량 길이 m (vehicle length)
+      - maxSpeed: 최대 속도 m/s (maximum speed)
+      - color: 차량 색상 RGB (vehicle color)
+    -->
+    <vType id="sedan" accel="2.6" decel="4.5" length="5.0" maxSpeed="55.56" color="1,0,0"/>
+    <vType id="bus" accel="1.2" decel="3.0" length="12.0" maxSpeed="30.00" color="0,0,1"/>
+
+    <!--
+      경로 정의 (Route definition)
+      edges: 차량이 순서대로 지나갈 도로(엣지) ID 목록
+      edges: ordered list of edge IDs the vehicle will traverse
+    -->
+    <route id="route_full" edges="A0B0 B0C0 C0D0"/>
+
+    <!--
+      차량 정의 (Vehicle definitions)
+      - depart: 출발 시각 초 (departure time in seconds)
+      - type: 차량 유형 (vehicle type)
+      - route: 따라갈 경로 (route to follow)
+
+      depart 값을 다르게 설정하여 여러 차량이 시간차를 두고 출발합니다.
+      Different depart times make vehicles start at different moments.
+    -->
+    <vehicle id="car_0" type="sedan" route="route_full"
+             depart="0.00" departSpeed="0" arrivalSpeed="0"
+             color="1,0,0">
+        <stop lane="C0D0_0" endPos="190" duration="10"/>
+    </vehicle>
+
+    <vehicle id="bus_0" type="bus" route="route_full"
+             depart="2.00" color="1,1,0"/>
+
+    <vehicle id="car_1" type="sedan" route="route_full"
+             depart="3.00" color="0,1,0"/>
+
+    <vehicle id="car_2" type="sedan" route="route_full"
+             depart="6.00" color="0,0,1"/>
+
+</routes>

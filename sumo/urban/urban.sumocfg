@@ -1,0 +1,7 @@
+<configuration>
+  <input>
+    <net-file value="urban.net.xml"/>
+    <route-files value="urban_bg.rou.xml,urban_ego.rou.xml"/>
+  </input>
+  <time><begin value="0"/><end value="6000"/><step-length value="0.1"/></time>
+</configuration>

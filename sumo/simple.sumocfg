@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SUMO 설정 파일 (SUMO Configuration File)
+
+  모든 시뮬레이션 파일을 하나로 묶는 설정 파일입니다.
+  This configuration file ties together all simulation input files.
+
+  실행 방법 (How to run):
+    CLI 모드:  sumo -c simple.sumocfg
+    GUI 모드:  sumo-gui -c simple.sumocfg
+-->
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <!-- 입력 파일 (Input files) -->
+    <input>
+        <!-- 도로 네트워크 파일 (Road network file) -->
+        <net-file value="simple.net.xml"/>
+        <!-- 차량 경로 파일 (Vehicle route file) -->
+        <route-files value="simple.rou.xml"/>
+    </input>
+
+    <!-- 시뮬레이션 시간 설정 (Simulation time settings) -->
+    <time>
+        <!-- 시작 시각 초 (Start time in seconds) -->
+        <begin value="0"/>
+        <!-- 종료 시각 초 (End time in seconds) -->
+        <end value="200"/>
+    </time>
+
+</configuration>

@@ -1,0 +1,4 @@
+<routes>
+  <vType id="ego" accel="2.6" decel="4.5" length="4.5" maxSpeed="36" sigma="0.3"/>
+  <trip id="car_0" type="ego" depart="300" from="A0B0" to="P15O15" departSpeed="0" arrivalSpeed="0"/>
+</routes>

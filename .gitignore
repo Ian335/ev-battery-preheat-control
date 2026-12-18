@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+# generated outputs
+control/results/
+control/soc_runs/
+control/runs/
+control/pi_results*/
+sumo/urban/urban.net.xml
+sumo/urban/urban_bg*.xml
+sumo/urban/thesis_episodes/
+sumo/exports/
+# laboratory files must never be committed
+*.fmu
+!fmu_replay/toy_vehicle.py
