@@ -58,10 +58,19 @@ def load_profile(path):
     meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
     if meta.get("success") is not True or meta.get("samples") != len(points):
         raise ValueError("Export metadata is unsuccessful or its sample count disagrees with the CSV.")
-    for key, expected in (("step_s", DT), ("first_sample_time_s", points[0][0]),
-                          ("last_sample_time_s", points[-1][0]),
-                          ("arrival_observed_at_s", points[-1][0] + DT)):
-        if not math.isclose(float(meta[key]), expected, rel_tol=0, abs_tol=1e-7):
+    checks = [("step_s", DT), ("first_sample_time_s", points[0][0]),
+              ("last_sample_time_s", points[-1][0])]
+    # Two export formats exist. The first ended the trip at route exit and
+    # recorded the arrival event one step after the last sample. The later
+    # planned-stop format records the time of its last sample as the endpoint.
+    if "endpoint_observed_at_s" in meta:
+        checks.append(("endpoint_observed_at_s", points[-1][0]))
+    elif "arrival_observed_at_s" in meta:
+        checks.append(("arrival_observed_at_s", points[-1][0] + DT))
+    else:
+        raise ValueError("Metadata has neither endpoint_observed_at_s nor arrival_observed_at_s.")
+    for key, expected in checks:
+        if key not in meta or not math.isclose(float(meta[key]), expected, rel_tol=0, abs_tol=1e-7):
             raise ValueError(f"Metadata mismatch: {key}")
     return points, meta, meta_path
 
