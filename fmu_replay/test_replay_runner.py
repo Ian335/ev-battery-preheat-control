@@ -35,6 +35,38 @@ class InputValidation(unittest.TestCase):
         pts, _, _ = replay.load_profile(write_profile(self.tmp, [0, 5, 10, 8, 0]))
         self.assertEqual(len(pts), 5)
 
+    def test_accepts_planned_stop_format(self):
+        # The later exporter records the last sample's own time as the endpoint.
+        speeds = [0, 5, 10, 0, 0]
+        path = write_profile(self.tmp, speeds)
+        meta_path = self.tmp / "metadata.json"
+        meta = json.loads(meta_path.read_text())
+        del meta["arrival_observed_at_s"]
+        meta["endpoint_kind"] = "planned_stop_dwell"
+        meta["endpoint_observed_at_s"] = meta["last_sample_time_s"]
+        meta_path.write_text(json.dumps(meta))
+        pts, _, _ = replay.load_profile(path)
+        self.assertEqual(len(pts), 5)
+
+    def test_rejects_planned_stop_endpoint_off_by_one_step(self):
+        # arrival-style timing (last sample + 0.1 s) is wrong for endpoint_observed_at_s
+        path = write_profile(self.tmp, [0, 5, 10, 0, 0])
+        meta_path = self.tmp / "metadata.json"
+        meta = json.loads(meta_path.read_text())
+        meta["endpoint_observed_at_s"] = meta.pop("arrival_observed_at_s")
+        meta_path.write_text(json.dumps(meta))
+        with self.assertRaises(ValueError):
+            replay.load_profile(path)
+
+    def test_rejects_metadata_without_any_endpoint_field(self):
+        path = write_profile(self.tmp, [0, 5, 10])
+        meta_path = self.tmp / "metadata.json"
+        meta = json.loads(meta_path.read_text())
+        del meta["arrival_observed_at_s"]
+        meta_path.write_text(json.dumps(meta))
+        with self.assertRaises(ValueError):
+            replay.load_profile(path)
+
     def test_rejects_unit_mismatch(self):
         with self.assertRaises(ValueError):
             replay.load_profile(write_profile(self.tmp, [0, 5, 10], kph_scale=1.01))
