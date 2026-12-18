@@ -1,0 +1,130 @@
+{
+  "protocol": {
+    "version": "soc_v17_pilot_v2_stratified",
+    "scope": "single historical trip; hypothetical additive initial-SOC offset",
+    "train_range": [
+      55.0,
+      79.0
+    ],
+    "train_soc_sampling": "3_band_reset_stratified",
+    "train_soc_strata": [
+      {
+        "name": "low",
+        "low": 55.0,
+        "high": 75.0,
+        "probability": 0.25
+      },
+      {
+        "name": "shoulder",
+        "low": 75.0,
+        "high": 77.5,
+        "probability": 0.25
+      },
+      {
+        "name": "switch",
+        "low": 77.5,
+        "high": 79.0,
+        "probability": 0.5
+      }
+    ],
+    "critical_soc_min": 77.5,
+    "study_design_caveat": "v2 hypothesis/splits chosen after seeing v1 test; not independent pre-v1 confirmation",
+    "validation_soc": [
+      56.25,
+      63.25,
+      71.25,
+      75.25,
+      76.25,
+      77.625,
+      78.125,
+      78.625
+    ],
+    "test_soc": [
+      57.25,
+      66.25,
+      73.25,
+      75.625,
+      76.625,
+      77.875,
+      78.375,
+      78.875
+    ],
+    "boundary_soc": [
+      80.0,
+      82.0
+    ],
+    "train_seeds": [
+      11,
+      17,
+      23
+    ],
+    "reward_mode": "terminal",
+    "decision_seconds": 10.0,
+    "episode_seconds": 1325.5,
+    "requested_training_steps_per_seed": 40000,
+    "smoke_training_steps": 1064,
+    "rollout_steps": 1064,
+    "batch_size": 133,
+    "learning_rate": 0.0003,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "ent_coef": 0.0,
+    "evaluation_rollout_period": 4,
+    "policy_selection_metric": "mean_valid_J_s",
+    "invalid_evaluation_J_s": 1000000000.0,
+    "baseline_rule_family": "3-region: full-6kW / single-stop-6kW / heater-off",
+    "rule_stop_threshold_grid": [
+      68.0,
+      70.0,
+      72.0,
+      74.0,
+      75.0,
+      76.0,
+      77.0,
+      77.5,
+      78.0
+    ],
+    "rule_off_threshold_grid": [
+      77.5,
+      78.0,
+      78.25,
+      78.5,
+      78.75,
+      79.0
+    ],
+    "rule_stop_time_grid_s": [
+      1100.0,
+      1150.0,
+      1200.0,
+      1225.0,
+      1250.0,
+      1275.0,
+      1300.0,
+      1320.0
+    ],
+    "test_use": "After selection of rule and best checkpoint from validation only"
+  },
+  "source_sha256": {
+    "environment.py": "57ad44d8b94987d50bd521584d2cc0a175f095036359a1eca5987ead6c24225e",
+    "learning.py": "e4dac63aca8027e69645c2885f4c48b1e088454469a7131e6d99fb8154bf4b69",
+    "study.py": "aa1fb0250777651882ea6409e4fb204c45ced14fc6be4cca77647cf8655c2e14",
+    "charging_lookup.py": "f3ac0f9182544d3af7558e2981878e3288ed545937daf5c3a07270d162245669",
+    "run_v17.py": "5f0707dca6688a51eede41497cd74efbc0878569cc782d73c19a4bdb2e24ebd5",
+    "results/model.json": "d8945c53f737cade74d0f821deb4ed7b89b4a0710c2d6a856821521a0329e4de",
+    "charging_time_to_80.csv": "5e61cddc5dd9a71351198ce94470a541e18e7217af68fb4bf753869b1384c1bd",
+    "data/off_replay_trace.csv": "455befd5bbbba51268b81b8837c48be9c0c3c6aebee02065f92421d33cca4f62",
+    "data/provenance.json": "ae04fd4ae3a8b37b321fc8e40f260afeec7d2446fc189a4800a76ee2c5ef95c8",
+    "soc_stratified_sampling.py": "bb76176e811a479343a8f4815a52f82dfa23eca2e36a062b43aa7c68f98f8992"
+  },
+  "runner_sha256": "e6dc917736cfe05932b7d271dc3f57a50dea901c5ea46ed31bae18e565bb8995",
+  "qualifications": {
+    "physical_validation": false,
+    "fmu_initial_soc_validated": false,
+    "heldout_traffic_validation": false,
+    "model_counterfactual_soc_shift": true,
+    "train_test_split_type": "interpolation across SOC values on one surrogate trajectory",
+    "measured_battery_terminal_energy": false,
+    "v2_design_informed_by_v1_results": true,
+    "new_v2_test_SOC_not_evaluated_before_lock": true
+  }
+}
