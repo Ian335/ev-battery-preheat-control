@@ -13,3 +13,7 @@ sumo/exports/
 # laboratory files must never be committed
 *.fmu
 !fmu_replay/toy_vehicle.py
+
+# synthetic stand-ins, regenerate with scripts/make_synthetic_data.py
+control/data/
+control/charging_time_to_*.csv
