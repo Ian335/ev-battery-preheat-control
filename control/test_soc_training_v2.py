@@ -2,6 +2,7 @@
 
 The v1 training runner, PPO algorithm, plant, and lookup stay frozen.
 """
+from dataset_mode import requires_lab_data  # added for public repo
 import hashlib
 import math
 import unittest
@@ -146,6 +147,7 @@ class V2StratifiedProtocolTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'hashes differ'):
                 verify_smoke_gate(p/'smoke_result.json')
 
+    @requires_lab_data
     def test_existing_scoring_has_unchanged_60pct_physics(self):
         self.assertAlmostEqual(evaluate_policy(lambda o,s: 0, 60.)['J_s'],
                                2877.825568282883, places=7)

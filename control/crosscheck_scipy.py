@@ -7,6 +7,7 @@ from scipy.interpolate import RegularGridInterpolator
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from charging_lookup import ChargingLookup
+from dataset_mode import SYNTHETIC  # added for public repo
 f=ChargingLookup(root)
 rng=np.random.default_rng(20261102)
 report={'scipy_version':scipy.__version__,'seed':20261102,'scope':'Independent SciPy comparison and CLI checks; executed in assistant environment.'}
@@ -26,6 +27,8 @@ cases=[(['--temp-c','15','--soc-pct','17'],0,27.2),(['--temp-k','273.15','--soc-
 for args,code,value in cases:
     p=subprocess.run([sys.executable,script,*args],capture_output=True,text=True,cwd=Path.home())
     assert p.returncode==code,(args,p.stderr)
-    if value is not None: assert abs(json.loads(p.stdout)['charging_time_min']-value)<1e-10
+    # Public repo: the expected minutes are lab-table values; with synthetic tables only exit codes are checked.
+    if value is not None and not SYNTHETIC: assert abs(json.loads(p.stdout)['charging_time_min']-value)<1e-10
 report['cli_cases_passed']=len(cases)
+report['cli_values_checked']=not SYNTHETIC
 print(json.dumps(report,indent=2))

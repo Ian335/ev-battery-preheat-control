@@ -2,6 +2,7 @@
 
 These are not evidence of FMU initialization or physical SOC transfer.
 """
+from dataset_mode import requires_lab_data  # added for public repo
 import unittest
 import json
 import sys
@@ -14,6 +15,7 @@ from learning import FeedbackEnv, evaluate
 
 
 class SocRandomizationTests(unittest.TestCase):
+    @requires_lab_data
     def test_legacy_60pct_reference_objectives_unchanged(self):
         off = evaluate(lambda _: 0, mode='terminal')
         fixed = evaluate(lambda _: 6, mode='terminal')
@@ -23,6 +25,7 @@ class SocRandomizationTests(unittest.TestCase):
         self.assertEqual(len(fixed['actions_W']), 133)
         self.assertAlmostEqual(fixed['final']['commanded_energy_Wh'], 2209., places=8)
 
+    @requires_lab_data
     def test_archived_60pct_baselines_match_all_133_states(self):
         from study import ROOT
         archived = json.loads((ROOT/'runs/20261123_024731_222803/baselines.json').read_text())

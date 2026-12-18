@@ -1,5 +1,6 @@
 """Portable regression tests: python -m unittest -v test_charging_lookup.py."""
 
+from dataset_mode import requires_lab_data  # added for public repo
 import csv
 import hashlib
 import math
@@ -23,6 +24,7 @@ class LookupTests(unittest.TestCase):
     def setUpClass(cls):
         cls.lookup = ChargingLookup(ROOT)
 
+    @requires_lab_data
     def test_original_dataset_hashes(self):
         for target, digest in EXPECTED_HASHES.items():
             self.assertEqual(self.lookup.tables[target].sha256, digest)
@@ -38,18 +40,22 @@ class LookupTests(unittest.TestCase):
                         got = self.lookup.evaluate(temperature_c=float(row[0]), soc_pct=float(soc), target_soc_pct=target)
                         self.assertAlmostEqual(got.charging_time_min, expected, places=12)
 
+    @requires_lab_data
     def test_guide_worked_examples(self):
         self.assertAlmostEqual(self.lookup.charging_time_min(temperature_c=0, soc_pct=20), 41.1)
         self.assertAlmostEqual(self.lookup.charging_time_min(temperature_c=15, soc_pct=17), 27.2)
         self.assertAlmostEqual(41.1 - 27.2, 13.9)
 
+    @requires_lab_data
     def test_both_axes_interpolated(self):
         self.assertAlmostEqual(self.lookup.charging_time_min(temperature_c=2.5, soc_pct=17.5), 38.925)
 
+    @requires_lab_data
     def test_kelvin_seconds_fmu_interface(self):
         self.assertAlmostEqual(self.lookup.charging_time_s(temperature_k=273.15, soc_pct=20), 2466.0)
         self.assertAlmostEqual(self.lookup.charging_time_s(temperature_k=271.15, soc_pct=50), 1993.2)
 
+    @requires_lab_data
     def test_boundary_75_to_80_percent(self):
         self.assertAlmostEqual(self.lookup.charging_time_min(temperature_c=0, soc_pct=77.5), 4.8)
         self.assertAlmostEqual(self.lookup.charging_time_min(temperature_c=0, soc_pct=79.999), .00192)
@@ -67,6 +73,7 @@ class LookupTests(unittest.TestCase):
             self.assertEqual(q.used_temperature_c, expected)
             self.assertEqual(q.charging_time_min, self.lookup.evaluate(temperature_c=expected, soc_pct=20).charging_time_min)
 
+    @requires_lab_data
     def test_100_soc_above_95_follows_guide_not_invented_zero(self):
         for soc in (95.1, 97, 100):
             q = self.lookup.evaluate(temperature_c=25, soc_pct=soc, target_soc_pct=100)
@@ -104,6 +111,7 @@ class LookupTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.lookup.evaluate(temperature_c=0, soc_pct=20, bounds="extrapolate")
 
+    @requires_lab_data
     def test_percent_not_fraction(self):
         # 0.5 is valid 0.5%, so it cannot be automatically interpreted as 50%.
         self.assertAlmostEqual(self.lookup.charging_time_min(temperature_c=0, soc_pct=.5), 45.69)
@@ -125,6 +133,7 @@ class LookupTests(unittest.TestCase):
         self.assertTrue(all(a >= b for row in z for a, b in zip(row, row[1:])))
         self.assertTrue(all(z[i][j] >= z[i + 1][j] for i in range(6) for j in range(20)))
 
+    @requires_lab_data
     def test_100_map_retains_documented_nonmonotonicity(self):
         f = self.lookup
         self.assertEqual(f.evaluate(temperature_c=-5, soc_pct=0, target_soc_pct=100).charging_time_min, 96.4)

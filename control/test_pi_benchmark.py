@@ -1,3 +1,4 @@
+from dataset_mode import requires_lab_data  # added for public repo
 import unittest
 from unittest.mock import patch
 import pi_benchmark
@@ -59,6 +60,7 @@ class PITests(unittest.TestCase):
         self.assertEqual(a['actions_W'],b['actions_W'])
         self.assertNotEqual(a['J_s'],b['J_s'])
 
+    @requires_lab_data
     def test_shared_objective_unchanged(self):
         from soc_training_v17 import evaluate_policy
         r=evaluate_policy(lambda o,s:6,60.)

@@ -2,6 +2,7 @@
 
 No training data or test grid is used for parameter tuning in these tests.
 """
+from dataset_mode import requires_lab_data  # added for public repo
 import json
 import tempfile
 import unittest
@@ -28,6 +29,7 @@ class FrozenProtocolTests(unittest.TestCase):
         self.assertEqual(FROZEN['decision_seconds'], 10.0)
         self.assertEqual(FROZEN['policy_selection_metric'], 'mean_valid_J_s')
 
+    @requires_lab_data
     def test_unmodified_60pct_reference_still_matches(self):
         for a, expected in [(0, 2877.825568282883), (6, 2268.6065886014167)]:
             self.assertAlmostEqual(evaluate_policy(lambda o, s, a=a: a, 60)['J_s'], expected, places=7)
@@ -71,6 +73,7 @@ class FrozenProtocolTests(unittest.TestCase):
         ]
         self.assertEqual(choose_seed(records), 17)  # fixed tie-break by seed
 
+    @requires_lab_data
     def test_offline_smoke_is_read_only_on_existing_project_and_no_test_evaluation(self):
         with tempfile.TemporaryDirectory() as td:
             dest = Path(td) / 'smoke'
