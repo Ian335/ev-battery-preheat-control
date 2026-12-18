@@ -4,7 +4,7 @@ Original files and their SHA-256 values are listed in `ORIGINAL_SOURCE_SHA256.tx
 
 | File | Change | Reason |
 |---|---|---|
-| `fmu_replay/sumo_profile_replay.py` | Added `--work-root` (default is the original `~/Documents/GT-Experiments`) | Removes a machine-specific output path |
+| `fmu_replay/sumo_profile_replay.py` | Added `--work-root` (default is the original `~/Documents/GT-Experiments`); metadata check accepts the planned-stop format (`endpoint_observed_at_s`) as well as the original `arrival_observed_at_s` | Removes a machine-specific output path; lets the runner read exports from the later exporter |
 | `control/test_charging_lookup.py`, `test_pi_benchmark.py`, `test_soc_randomization.py`, `test_soc_training_v17.py`, `test_soc_training_v2.py` | 14 tests marked `@requires_lab_data`; one import line added | These tests pin numbers, hashes or archived runs from the laboratory dataset |
 | `control/crosscheck_scipy.py` | CLI value checks run only on lab tables | Expected minutes are laboratory values |
 | `control/dataset_mode.py` | New | Reads `data/provenance.json` to tell tests which dataset is present |
