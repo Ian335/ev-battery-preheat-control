@@ -82,6 +82,9 @@ def main():
     parser.add_argument("fmu", type=Path)
     parser.add_argument("--profile", required=True, type=Path)
     parser.add_argument("--seconds", type=float, default=5.0)
+    parser.add_argument("--work-root", type=Path,
+                        default=Path.home() / "Documents" / "GT-Experiments",
+                        help="Folder for the timestamped run directory (default: lab VM convention).")
     args = parser.parse_args()
     fmu_path = args.fmu.resolve()
     profile_path = args.profile.resolve()
@@ -102,7 +105,7 @@ def main():
         os.environ["HOMEDRIVE"] = drive
         os.environ["HOMEPATH"] = tail
 
-    work = Path.home() / "Documents" / "GT-Experiments" / (
+    work = args.work_root / (
         "SUMOReplay_" + datetime.now().strftime("%Y%m%d_%H%M%S_%f"))
     work.mkdir(parents=True, exist_ok=False)
     # Keep exact replay inputs and the executing script with the evidence.
