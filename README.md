@@ -111,9 +111,9 @@ Both figures above use synthetic data and show what the pipeline produces, not t
 - 6 kW is the experimental action limit, not a verified heater rating. Road grade is zero.
 - No physical vehicle or cell test was performed.
 
-### Known issue
+### Known limitation
 
-`fmu_replay/sumo_profile_replay.py` was written for the first export format (trip ends at route exit, field `arrival_observed_at_s`). The later exporters end at a planned stop and write `endpoint_observed_at_s`. The full-route thesis runs used a separate adapter that is not in this repository.
+`fmu_replay/sumo_profile_replay.py` accepts both export formats: the first (trip ends at route exit, `arrival_observed_at_s`, one step after the last sample) and the planned-stop format (`endpoint_observed_at_s`, the time of the last sample). The full-route thesis runs used a separate adapter that is not in this repository.
 
 ## Data
 
